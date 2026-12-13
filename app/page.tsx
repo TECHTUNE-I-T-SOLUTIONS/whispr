@@ -58,14 +58,14 @@ export default function HomePage() {
       <DailyPoemModal />
       <HeroSection />
 
-      {/* AI Introductory Section */}
+ {/* AI Introductory Section */}
       <AIIntroductorySection />
 
       {/* Control System Section */}
       <ControlSystemSection />
 
       {/* Features Overview Section */}
-      <section className="container py-12">
+      <section className="max-w-auto mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="rounded-3xl border border-border/20 bg-transparent dark:bg-background p-8 shadow-sm backdrop-blur">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl space-y-3">
@@ -91,7 +91,7 @@ export default function HomePage() {
       <ChroniclesFeatureSection />
 
       {/* Creator Benefits Section */}
-      <section className="container py-12">
+      <section className="max-w-auto mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <CreatorBenefitsSection />
         <div className="text-center pt-8">
           <Button asChild className="w-fit bg-primary text-white shadow-lg">
@@ -103,14 +103,14 @@ export default function HomePage() {
       </section>
 
       {/* Trending Feed */}
-      <section className="container py-12">
+      <section className="max-w-auto mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <Suspense fallback={<div className="p-8 text-center text-gray-500">Loading trending content...</div>}>
           <TrendingFeed limit={10} />
         </Suspense>
       </section>
 
       {/* Whispering Stories Showcase Section */}
-      <section className="container py-12 md:py-16">
+      <section className="max-w-auto mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="relative rounded-3xl bg-gradient-to-br from-red-950/10 via-background/90 to-red-950/25 p-8 md:p-12 shadow-2xl backdrop-blur overflow-hidden">
           {/* Glowing ambient blobs */}
           <div className="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
@@ -152,7 +152,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="container py-10">
+      <section className="max-w-auto mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="rounded-3xl bg-background/40 p-8 shadow-sm backdrop-blur">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl space-y-3">
@@ -174,13 +174,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="container py-16">
+      <section className="max-w-auto mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <Suspense fallback={<FeaturedPostsSkeleton />}>
           <FeaturedPosts />
         </Suspense>
       </section>
 
-      <section className="container py-16">
+      <section className="max-w-auto mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <Suspense fallback={<RecentPostsSkeleton />}>
           <RecentPosts />
         </Suspense>

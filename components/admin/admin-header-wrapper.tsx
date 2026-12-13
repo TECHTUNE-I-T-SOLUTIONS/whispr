@@ -56,6 +56,10 @@ export default function AdminHeaderWrapper({ children }: { children: React.React
     { name: "Writing Challenges", href: "/admin/chronicles/writing-challenges", icon: Target },
     { name: "Challenge Leaderboard", href: "/admin/chronicles/challenge-leaderboard", icon: Trophy },
     { name: "Challenge Settings", href: "/admin/chronicles/challenge-settings", icon: Zap },
+    { name: "Analytics", href: "/admin/analytics", icon: BarChart3 },
+    { name: "Activity", href: "/admin/activity", icon: ClipboardList },
+    { name: "Settings", href: "/admin/settings", icon: Sliders },
+    { name: "Profile", href: "/admin/profile", icon: User },
   ]
 
   const excludedRoutes = ["/admin/login", "/admin/signup", "/admin/forgot-password"]

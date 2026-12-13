@@ -34,6 +34,10 @@ export function Header() {
   const previewRef = useRef<HTMLDivElement | null>(null)
   const [includeTracking, setIncludeTracking] = useState(true)
   const [expandedDropdowns, setExpandedDropdowns] = useState<Set<string>>(new Set())
+  const [adBannerOpen, setAdBannerOpen] = useState(true)
+  const [featuredBlogs, setFeaturedBlogs] = useState<any[]>([])
+  const [featuredPoems, setFeaturedPoems] = useState<any[]>([])
+  const [featuredSpoken, setFeaturedSpoken] = useState<any[]>([])
 
   useEffect(() => setHasMounted(true), [])
 
@@ -72,6 +76,20 @@ export function Header() {
     return () => { mounted = false }
   }, [])
 
+  useEffect(() => {
+    ;(async () => {
+      try {
+        const [b,p,m] = await Promise.all([
+          fetch('/api/posts?type=blog&limit=3').then(r=>r.json()),
+          fetch('/api/posts?type=poem&limit=3').then(r=>r.json()),
+          fetch('/api/spoken-words?limit=3').then(r=>r.json()),
+        ])
+        setFeaturedBlogs(Array.isArray(b)?b:[])
+        setFeaturedPoems(Array.isArray(p)?p:[])
+        setFeaturedSpoken(Array.isArray(m?.spokenWords)?m.spokenWords: (Array.isArray(m)?m:[]))
+      } catch(e){}
+    })()
+  }, [])
   const navigation = [
     { name: "Home", href: "/" },
     { 
@@ -200,21 +218,27 @@ export function Header() {
       {/* <ChroniclesTeaserBanner /> */}
       <header className="sticky header-top-offset z-50 w-full max-w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       {/* Sponsored posts ticker */}
-      <div className="w-full max-w-full bg-primary/5 border-b">
-        <div className="container text-sm py-2 flex items-center justify-between">
-          <div className="overflow-hidden whitespace-nowrap w-full pr-4">
-            <div className="flex flex-col gap-2 marquee inline-block animate-marquee">
-                <span className="mr-8 text-xs sm:text-xs md:text-sm lg:text-xs">Get in touch to advertise on Whispr!</span>
-                <span className="mr-8 text-xs sm:text-xs md:text-sm lg:text-xs">Want to feature your product?</span>
-              {/* <a href="mailto:whisprwords@gmail.com" className="underline font-medium">advertise@whisprwords</a> */}
-            </div>
-          </div>
-          <div className="ml-4">
-            <a href="mailto:whisprwords@gmail.com" className="inline-flex items-center px-3 py-1 rounded bg-primary text-white text-sm">Advertise</a>
-          </div>
-        </div>
-      </div>
-      <div className="container flex max-w-full h-16 items-center justify-between">
+ {adBannerOpen && (
+ <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-full bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 border-b overflow-hidden">
+   <div className="container text-sm py-2 flex items-center justify-between gap-3">
+     <div className="overflow-hidden whitespace-nowrap w-full pr-4">
+       <div className="flex gap-8 marquee inline-block animate-marquee items-center">
+         <span className="text-xs sm:text-sm font-medium">Get in touch to advertise on Whispr!</span>
+         <span className="text-xs sm:text-sm">Want to feature your product?</span>
+         <span className="text-xs sm:text-sm opacity-70">Reach our growing community of writers and readers.</span>
+       </div>
+     </div>
+     <div className="flex items-center gap-2 ml-4 shrink-0">
+       <a href="mailto:whisprwords@gmail.com" className="inline-flex items-center px-3 py-1 rounded bg-primary text-white text-sm hover:bg-primary/90 transition-colors">Advertise</a>
+       <button type="button" onClick={() => setAdBannerOpen(false)} className="inline-flex items-center justify-center w-7 h-7 rounded-full hover:bg-primary/10 transition-colors" aria-label="Close banner">
+         <X className="w-4 h-4" />
+       </button>
+     </div>
+   </div>
+ </motion.div>
+ )}
+
+ <div className="container flex max-w-full h-16 items-center justify-between">
         <Link href="/" className="flex items-center space-x-2">
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} transition={{ type: 'spring', stiffness: 300 }} className="h-12 w-12 relative md:h-14 md:w-14">
             <Image src={logoSrc} alt="Whispr logo" fill className="rounded-full object-cover" priority />
@@ -230,17 +254,35 @@ export function Header() {
                   {item.name}
                   <ChevronDown className="w-3 h-3" />
                 </button>
-                <div className="absolute top-full left-0 mt-2 w-48 bg-background border rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                  <div className="py-1">
-                    {item.items.map((subItem) => (
-                      <Link
-                        key={subItem.name}
-                        href={subItem.href}
-                        className={`block px-4 py-2 text-sm transition-colors hover:bg-muted ${pathname === subItem.href ? 'text-primary bg-muted/50' : 'text-muted-foreground'}`}
-                      >
-                        {subItem.name}
-                      </Link>
-                    ))}
+                <div className="fixed left-0 right-0 w-full bg-background border-t border-b shadow-xl opacity-0 invisible translate-y-[-8px] group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-40 p-6" style={{ top: adBannerOpen ? 104 : 64 }}>
+                  <div className="grid grid-cols-2 gap-6">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">{item.name}</p>
+                      <div className="space-y-1">
+                        {item.items.map((subItem) => (
+                          <Link key={subItem.name} href={subItem.href} className={`flex flex-col px-3 py-2 rounded-lg transition-colors hover:bg-muted ${pathname === subItem.href ? 'bg-muted/60 text-primary' : 'text-foreground'}`}>
+                            <span className="text-sm font-medium">{subItem.name}</span>
+                            <span className="text-xs text-muted-foreground">Explore {subItem.name.toLowerCase()}</span>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="border-l pl-6">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">Featured</p>
+                      <div className="space-y-3">
+                        {[...featuredBlogs.slice(0,2).map((x:any)=>({title:x.title,href:`/blog/${x.slug}`,img:(Array.isArray(x.media_files)&&x.media_files[0]?.file_url)||x.cover_image_url||x.image_url,excerpt:x.excerpt})),...featuredPoems.slice(0,2).map((x:any)=>({title:x.title,href:`/poems/${x.slug}`,img:(Array.isArray(x.media_files)&&x.media_files[0]?.file_url)||x.cover_image_url||x.image_url,excerpt:x.excerpt})),...featuredSpoken.slice(0,2).map((x:any)=>({title:x.title,href:`/media`,img:x.media_file?.file_url,excerpt:x.description}))].map((it,i)=>(
+                          <Link key={i} href={it.href} className="flex gap-3 items-start group/card">
+                            <div className="w-14 h-14 rounded-lg bg-muted shrink-0 overflow-hidden relative">
+                              {it.img && <Image src={it.img} alt={it.title} fill className="object-cover" />}
+                            </div>
+                            <div className="min-w-0">
+                              <p className="text-sm font-medium group-hover/card:text-primary line-clamp-1">{it.title}</p>
+                              <p className="text-xs text-muted-foreground line-clamp-2">{it.excerpt}</p>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>

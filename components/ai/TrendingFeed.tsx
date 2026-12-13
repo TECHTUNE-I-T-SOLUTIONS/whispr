@@ -84,7 +84,10 @@ export default function TrendingFeed({
       setTrending({
         ...data,
         news: combinedNews,
-        overall: [...rssTrending, ...(data.overall || [])].slice(0, limit),
+        github: [],
+ overall: [...rssTrending, ...(data.overall || [])]
+   .filter((item: TrendingItem) => item.source !== 'github')
+   .slice(0, limit),
       });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to fetch trending content');
@@ -156,8 +159,7 @@ export default function TrendingFeed({
   const tabs = [
     { key: 'overall' as const, label: 'Overall', icon: TrendingUp },
     { key: 'news' as const, label: 'News', icon: Newspaper },
-    { key: 'github' as const, label: 'GitHub', icon: Github },
-    { key: 'youtube' as const, label: 'YouTube', icon: Youtube },
+       { key: 'youtube' as const, label: 'YouTube', icon: Youtube },
   ];
 
   if (loading) {

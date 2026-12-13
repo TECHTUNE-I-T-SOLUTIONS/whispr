@@ -22,7 +22,7 @@ class TrendingEngine {
       'trending',
       options?.category || 'all',
       options?.region || 'US',
-      options?.limit?.toString() || '20'
+      (options?.limit?.toString() || '20') + ':nogh'
     );
     
     const cached = await cacheEngine.get(cacheKey, 'trending');
@@ -40,7 +40,7 @@ class TrendingEngine {
     ]);
 
     // Combine and rank
-    const overall = this.rankTrending([...news, ...github, ...youtube]);
+    const overall = this.rankTrending([...news, ...youtube]);
 
     const result = {
       news,

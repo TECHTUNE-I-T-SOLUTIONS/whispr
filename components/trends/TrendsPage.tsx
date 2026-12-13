@@ -174,8 +174,11 @@ export function TrendsPage() {
                 </div>
               </div>
 
-              <h3 className="text-lg font-semibold mb-3 text-slate-900 dark:text-white capitalize">
-                {topic.topic.length > 30 ? topic.topic.substring(0, 30) + '...' : topic.topic}
+              <h3 className="text-lg font-semibold mb-3 text-slate-900 dark:text-white">
+                {(() => {
+                  const t = topic.sampleArticles?.[0]?.title || topic.topic;
+                  return t.length > 60 ? t.substring(0, 60) + '...' : t;
+                })()}
               </h3>
 
               {topic.sampleArticles && topic.sampleArticles.length > 0 && (
