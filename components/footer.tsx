@@ -164,7 +164,7 @@ Whispr
 </motion.span>
 </Link>
 <p className="text-sm text-muted-foreground max-w-[280px]">
-...from silence to whispers, from whispers to words
+...from silence to whispers, from whispers to words.
 </p>
 <div>
 <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-3">
