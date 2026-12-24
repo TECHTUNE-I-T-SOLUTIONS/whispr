@@ -9,7 +9,7 @@ import { MobileSidebar } from "@/components/admin/mobile-sidebar"
 import {
   User, LayoutDashboard, FileEdit, FilePlus2, ImageIcon,
   MessageSquareText, PenTool, MessageSquareHeart, ArrowUp10,
-  Sparkles, BarChart3, Bell, TrendingUp, Sliders, ClipboardList, MessageCircle, AlertTriangle, Film, Mail, Shield, Trophy, Zap, Target
+  Sparkles, BarChart3, Bell, TrendingUp, Sliders, ClipboardList, MessageCircle, AlertTriangle, Film, Mail, Shield, Trophy, Zap, Target, Rocket
 } from "lucide-react"
 import { usePathname } from "next/navigation"
 
@@ -22,6 +22,9 @@ export default function AdminHeaderWrapper({ children }: { children: React.React
 
   const navigation = [
     { name: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
+    // Launch Section - Prominent Position
+    { name: "Launch Settings", href: "/admin/launch-settings", icon: Rocket },
+    // Content Management
     { name: "Posts", href: "/admin/posts", icon: FileEdit },
     { name: "New Post", href: "/admin/posts/new", icon: FilePlus2 },
     { name: "Media", href: "/admin/media", icon: ImageIcon },
@@ -31,6 +34,7 @@ export default function AdminHeaderWrapper({ children }: { children: React.React
     { name: "Stories Metrics", href: "/admin/stories/metrics", icon: ArrowUp10 },
     { name: "Comments", href: "/admin/comments", icon: MessageSquareText },
     { name: "Whispr Wall", href: "/admin/whispr-wall", icon: MessageSquareHeart },
+    // Communication
     { name: "Messages", href: "/admin/messages", icon: MessageSquareText },
     { name: "Feedback", href: "/admin/feedback", icon: MessageCircle },
     { name: "Opportunities", href: "/admin/opportunities", icon: Sparkles },
@@ -41,6 +45,7 @@ export default function AdminHeaderWrapper({ children }: { children: React.React
     { name: "Notification History", href: "/admin/push-history", icon: BarChart3 },
     { name: "Email Testing", href: "/admin/email-testing", icon: Mail },
     { name: "Email Management", href: "/admin/email-management", icon: Mail },
+    // Moderation
     { name: "Flagged Content", href: "/admin/chronicles/flagged-content", icon: ClipboardList },
     { name: "Error Logs", href: "/admin/error-logs", icon: AlertTriangle },
     // Ads Control Section
@@ -56,6 +61,7 @@ export default function AdminHeaderWrapper({ children }: { children: React.React
     { name: "Writing Challenges", href: "/admin/chronicles/writing-challenges", icon: Target },
     { name: "Challenge Leaderboard", href: "/admin/chronicles/challenge-leaderboard", icon: Trophy },
     { name: "Challenge Settings", href: "/admin/chronicles/challenge-settings", icon: Zap },
+    // General
     { name: "Analytics", href: "/admin/analytics", icon: BarChart3 },
     { name: "Activity", href: "/admin/activity", icon: ClipboardList },
     { name: "Settings", href: "/admin/settings", icon: Sliders },

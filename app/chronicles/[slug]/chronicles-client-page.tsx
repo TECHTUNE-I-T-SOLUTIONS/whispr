@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
@@ -9,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Heart, MessageCircle, Share2, Loader2, AlertCircle, LogIn, X, Send, Edit2 } from 'lucide-react';
 import { AppBanner } from '@/components/app-banner';
 import { CopyrightFooter } from '@/components/copyright-footer';
+import { ContentVisualView, VisualViewToggle } from '@/components/content-visual-view';
 import { createSupabaseBrowser } from '@/lib/supabase-browser';
 import DOMPurify from 'dompurify';
 
@@ -112,6 +114,7 @@ export default function PublicPostPage({ initialPost }: PublicPostPageProps) {
   const [flagReason, setFlagReason] = useState<string>('');
   const [suggestedPosts, setSuggestedPosts] = useState<SuggestedPost[]>([]);
   const [loadingSuggested, setLoadingSuggested] = useState(false);
+  const [showVisualView, setShowVisualView] = useState(false);
 
   useEffect(() => {
     if (slug) {
@@ -745,7 +748,7 @@ export default function PublicPostPage({ initialPost }: PublicPostPageProps) {
               </div>
             </div>
           )}
-          <div className="border-t border-b border-gray-200 dark:border-slate-800 py-4 flex gap-3">
+          <div className="border-t border-b border-gray-200 dark:border-slate-800 py-4 flex gap-3 flex-wrap">
             <Button
               variant={liked ? 'default' : 'outline'}
               className={liked ? 'bg-red-600 hover:bg-red-700' : ''}
@@ -759,8 +762,8 @@ export default function PublicPostPage({ initialPost }: PublicPostPageProps) {
               )}
               Like ({reactionCounts['like'] || engagementCount})
             </Button>
-            <Button 
-              variant="outline" 
+            <Button
+              variant="outline"
               onClick={handleComment}
               disabled={flagStatus === 'under_review' || flagStatus === 'resolved'}
             >
@@ -779,6 +782,7 @@ export default function PublicPostPage({ initialPost }: PublicPostPageProps) {
               )}
               Share ({sharesCount})
             </Button>
+            <VisualViewToggle onClick={() => setShowVisualView(true)} />
           </div>
         </div>
 
@@ -1061,6 +1065,18 @@ export default function PublicPostPage({ initialPost }: PublicPostPageProps) {
           </div>
         )}
       </article>
+
+      <AnimatePresence>
+        {showVisualView && (
+          <ContentVisualView
+            title={post.title}
+            content={DOMPurify.sanitize(post.content)}
+            authorName={post.author?.name || post.author?.penName || 'Whispr'}
+            coverImage={post.coverImageUrl}
+            onClose={() => setShowVisualView(false)}
+          />
+        )}
+      </AnimatePresence>
     </main>
   );
 }

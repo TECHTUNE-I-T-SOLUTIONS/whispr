@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { AnimatePresence } from "framer-motion"
 import Link from "next/link"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
@@ -14,6 +15,7 @@ import { useToast } from "@/hooks/use-toast"
 import { Heart, BookOpen, MessageSquare, Share2, Calendar, Eye, Send, Play, Copy, Mail, HelpCircle } from "lucide-react"
 import { XIcon } from '@/components/icons/XIcon';
 import { CopyrightFooter } from "@/components/copyright-footer"
+import { ContentVisualView, VisualViewToggle } from "@/components/content-visual-view"
 
 interface StoryClientPageProps {
   story: any
@@ -34,6 +36,7 @@ export default function StoryClientPage({ story, chapters }: StoryClientPageProp
   const [commenterName, setCommenterName] = useState("")
   const [submittingComment, setSubmittingComment] = useState(false)
   const [loadingLikes, setLoadingLikes] = useState(true)
+  const [showVisualView, setShowVisualView] = useState(false)
 
   const currentUrl = typeof window !== "undefined" ? window.location.href : ""
 
@@ -302,6 +305,8 @@ export default function StoryClientPage({ story, chapters }: StoryClientPageProp
                 <span>{likesCount} Likes</span>
               </Button>
 
+              <VisualViewToggle onClick={() => setShowVisualView(true)} />
+
               <div className="flex items-center gap-2 ml-auto">
                 <Button size="icon" variant="outline" className="rounded-full hover:bg-blue-600/10 hover:text-blue-500 hover:border-blue-500" onClick={handleShareTwitter}>
                   <XIcon className="h-4 w-4" />
@@ -439,6 +444,19 @@ export default function StoryClientPage({ story, chapters }: StoryClientPageProp
           />
         </div>
       </div>
+
+      <AnimatePresence>
+        {showVisualView && (
+          <ContentVisualView
+            title={story.title}
+            content={story.description || story.excerpt || "Enter this beautiful saga and begin reading."}
+            authorName={story.author_name || 'Whispr'}
+            coverImage={story.cover_image_url}
+            contentType="story"
+            onClose={() => setShowVisualView(false)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   )
 }

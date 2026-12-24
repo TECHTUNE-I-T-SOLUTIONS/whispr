@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Inter, Playfair_Display } from "next/font/google"
+import { Inter, Playfair_Display, Cormorant_Garamond } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from '@/components/theme-provider'
 import { ThemeScript } from "@/components/theme-script"
@@ -13,6 +13,7 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import ErrorCatcher from '@/components/error-catcher'
 import MaintenanceBanner from '@/components/maintenance-banner'
 import { JsonLd } from "@/components/json-ld"
+import { LaunchBannerWrapper } from "@/components/launch-banner-wrapper"
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, organizationJsonLd, websiteJsonLd } from "@/lib/seo"
 
 const inter = Inter({
@@ -23,6 +24,11 @@ const inter = Inter({
 const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-playfair",
+  display: "swap",
+})
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  variable: "--font-cormorant",
   display: "swap",
 })
 
@@ -119,7 +125,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <link rel="preconnect" href="https://vkftywhuaxwbknlrymnr.supabase.co" crossOrigin="" />
         <link rel="dns-prefetch" href="https://vkftywhuaxwbknlrymnr.supabase.co" />
       </head>
-      <body className={`${inter.variable} ${playfair.variable} font-sans antialiased`} suppressHydrationWarning>
+      <body className={`${inter.variable} ${playfair.variable} ${cormorant.variable} font-sans antialiased`} suppressHydrationWarning>
         {/* Site-wide entity signals for search engines and AI answer engines */}
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <ThemeProvider
@@ -135,6 +141,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
             <ConditionalLayout>{children}</ConditionalLayout>
             <FloatingNotificationBell />
             <FeedbackWidget />
+            <LaunchBannerWrapper />
           </TooltipProvider>
           <Toaster />
         </ThemeProvider>

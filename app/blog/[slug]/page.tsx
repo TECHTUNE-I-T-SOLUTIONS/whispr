@@ -268,7 +268,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           )}
 
           {/* Content */}
-          <BlogClientPage htmlContent={htmlContent} plainText={post.content || htmlContent.replace(/<[^>]*>/g, '')} />
+          <BlogClientPage
+            htmlContent={htmlContent}
+            plainText={post.content || htmlContent.replace(/<[^>]*>/g, '')}
+            title={post.title}
+            authorName={post.admin?.full_name || post.admin?.username || "Whispr"}
+            coverImage={post.cover_image_url || post.image_url || post.featured_image}
+          />
 
           {/* Reactions */}
           <div className="border-t pt-6">

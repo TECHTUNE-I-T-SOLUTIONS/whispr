@@ -1,6 +1,7 @@
 "use client"
 
 import { Suspense, useRef, useState, useEffect } from "react"
+import { AnimatePresence } from "framer-motion"
 import { Comments } from "@/components/comments"
 import { Reactions } from "@/components/reactions"
 import { ShareButtons } from "@/components/share-buttons"
@@ -12,6 +13,7 @@ import { MediaPlayer } from "@/components/media-player"
 import AdvancedFeaturesModal from "@/components/advanced-features-modal"
 import { AppBanner } from "@/components/app-banner"
 import { CopyrightFooter } from "@/components/copyright-footer"
+import { ContentVisualView, VisualViewToggle } from "@/components/content-visual-view"
 import Link from "next/link"
 import Image from "next/image"
 
@@ -59,6 +61,7 @@ export default function PoemClientPage({ poem }: PoemClientPageProps) {
   const currentUrl = `${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}/poems/${poem.slug || poem.id}`
   const contentRef = useRef<HTMLDivElement>(null)
   const [autoScrollMode, setAutoScrollMode] = useState(false)
+  const [showVisualView, setShowVisualView] = useState(false)
   const [suggestedPosts, setSuggestedPosts] = useState<SuggestedPost[]>([])
   const [loadingSuggested, setLoadingSuggested] = useState(false)
   const [imgError, setImgError] = useState(false)
@@ -185,11 +188,14 @@ export default function PoemClientPage({ poem }: PoemClientPageProps) {
             <Card className="mb-10 border border-border/30 bg-card/60 backdrop-blur-sm shadow-xl overflow-hidden">
               <CardHeader className="flex flex-row items-center justify-between border-b border-border/20 px-6 py-4">
                 <span className="text-xs text-muted-foreground font-medium uppercase tracking-widest">Read the Poem</span>
-                <AdvancedFeaturesModal
-                  text={poem.content.replace(/<[^>]*>/g, "")}
-                  contentRef={contentRef}
-                  onAutoScrollChange={setAutoScrollMode}
-                />
+                <div className="flex items-center gap-2">
+                  <VisualViewToggle onClick={() => setShowVisualView(true)} />
+                  <AdvancedFeaturesModal
+                    text={poem.content.replace(/<[^>]*>/g, "")}
+                    contentRef={contentRef}
+                    onAutoScrollChange={setAutoScrollMode}
+                  />
+                </div>
               </CardHeader>
 
               <CardContent className="p-0">
@@ -442,6 +448,19 @@ export default function PoemClientPage({ poem }: PoemClientPageProps) {
           line-height: 1.3;
         }
       `}</style>
+
+      <AnimatePresence>
+        {showVisualView && (
+          <ContentVisualView
+            title={poem.title}
+            content={poem.content}
+            authorName={authorName}
+            coverImage={heroImage}
+            contentType="poem"
+            onClose={() => setShowVisualView(false)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   )
 }

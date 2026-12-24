@@ -103,27 +103,33 @@ export function MobileSidebar({ isOpen, onClose, navigation, notificationsUnread
       >
         {/* Navigation */}
         <div className="flex flex-col p-4 space-y-2 overflow-y-auto h-full">
-          {navigation.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              onClick={onClose}
-              className={`flex items-center space-x-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                pathname === item.href
-                  ? 'bg-primary/10 text-primary'
-                  : 'text-muted-foreground hover:bg-accent hover:text-foreground'
-              }`}
-            >
-              <item.icon className="h-5 w-5 flex-shrink-0" />
-              <span className="flex-1">{item.name}</span>
-              {item.href === '/admin/messages' && messagesUnread > 0 && (
-                <Badge className="ml-auto text-xs">{messagesUnread}</Badge>
-              )}
-              {item.href === '/admin/notifications' && notificationsUnread > 0 && (
-                <Badge className="ml-auto text-xs">{notificationsUnread}</Badge>
-              )}
-            </Link>
-          ))}
+          {navigation.map((item) => {
+            const isActive = pathname === item.href
+            const isLaunchSettings = item.href === '/admin/launch-settings'
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                onClick={onClose}
+                className={`flex items-center space-x-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'bg-primary/10 text-primary'
+                    : isLaunchSettings && !isActive
+                    ? 'bg-gradient-to-r from-primary/5 to-purple-500/5 text-primary border border-primary/20'
+                    : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+                }`}
+              >
+                <item.icon className={`h-5 w-5 flex-shrink-0 ${isLaunchSettings && !isActive ? 'text-primary' : ''}`} />
+                <span className="flex-1">{item.name}</span>
+                {item.href === '/admin/messages' && messagesUnread > 0 && (
+                  <Badge className="ml-auto text-xs">{messagesUnread}</Badge>
+                )}
+                {item.href === '/admin/notifications' && notificationsUnread > 0 && (
+                  <Badge className="ml-auto text-xs">{notificationsUnread}</Badge>
+                )}
+              </Link>
+            )
+          })}
 
           {/* Divider */}
           <div className="my-2 border-t" />

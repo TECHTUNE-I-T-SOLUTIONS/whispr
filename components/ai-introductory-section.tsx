@@ -68,14 +68,16 @@ export function AIIntroductorySection() {
   const [hasMounted, setHasMounted] = useState(true)
   const [activeFeature, setActiveFeature] = useState(0)
   const [showDemoModal, setShowDemoModal] = useState(false)
+  const [clientTheme, setClientTheme] = useState(theme)
 
   useEffect(() => {
     setHasMounted(true)
-  }, [])
+    setClientTheme(theme)
+  }, [theme])
 
   const accentColor = "#911A1B"
-  const lightAccent = theme === 'dark' ? 'rgba(241, 65, 68, 0.1)' : 'rgba(145, 26, 27, 0.05)'
-  const textAccent = theme === 'dark' ? '#F14144' : '#911A1B'
+  const lightAccent = clientTheme === 'dark' ? 'rgba(241, 65, 68, 0.1)' : 'rgba(145, 26, 27, 0.05)'
+  const textAccent = clientTheme === 'dark' ? '#F14144' : '#911A1B'
 
   const containerVariants = {
     hidden: { opacity: 0 },
