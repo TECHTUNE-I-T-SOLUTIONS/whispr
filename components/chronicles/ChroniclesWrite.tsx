@@ -8,10 +8,6 @@ import { marked } from 'marked';
 // Use marked.parse for synchronous parsing (ensure string output)
 const parseMarkdown = (md: string) => typeof marked.parse === 'function' ? marked.parse(md) : '';
 import DOMPurify from 'dompurify';
-import dynamic from 'next/dynamic';
-// Dynamically import React Quill for SSR compatibility
-const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
-// import 'react-quill/dist/quill.snow.css';
 // import { Modal } from '@/components/chronicles-feature-modal';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
